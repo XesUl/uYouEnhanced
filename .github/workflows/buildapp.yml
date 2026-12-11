@@ -83,8 +83,10 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          brew unlink openssl@1.1 || true
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant || true
+          for f in $(brew list --formula); do brew link --overwrite "$f" >/dev/null 2>&1 || true; done
+          for t in ldid dpkg make wget jq pipx meson ninja gsed autoconf automake libtool pngquant; do brew list "$t" >/dev/null 2>&1 || command -v "$t" >/dev/null || { echo "FEHLT: $t"; exit 1; }; done
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
