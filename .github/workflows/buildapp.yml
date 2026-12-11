@@ -83,6 +83,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
+          brew unlink openssl@1.1 || true
           brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
 
       - name: Set PATH
